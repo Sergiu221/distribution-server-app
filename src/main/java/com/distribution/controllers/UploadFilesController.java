@@ -29,9 +29,9 @@ public class UploadFilesController {
         this.filesService = filesService;
     }
 
-    //@RequestParam("file") MultipartFile multipartFile
+    // @RequestParam("file") MultipartFile multipartFile
     @PostMapping(path = "files/load_database")
-    public ResponseEntity upLoadFileSetupDataBase() throws Exception {
+    public ResponseEntity<?> upLoadFileSetupDataBase() throws Exception {
 
         try {
             LOGGER.info("File [{}] is loaded.\n", resourcesDadaBase.getName());
@@ -47,7 +47,7 @@ public class UploadFilesController {
                 .body("File was successfully loaded");
     }
 
-    //@RequestParam("file") MultipartFile multipartFile
+    // @RequestParam("file") MultipartFile multipartFile
     @PostMapping(path = "files/load_grades")
     public ResponseEntity<String> uploadGradesIntoDataBase() throws Exception {
 
