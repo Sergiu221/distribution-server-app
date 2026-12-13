@@ -15,22 +15,15 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 public class AuthenticationController {
 
-    private MyUserDetailsService myUserDetailsService;
-    private JwtUtil jwtUtil;
-    private AuthenticationManager authenticationManager;
+    private final MyUserDetailsService myUserDetailsService;
+    private final JwtUtil jwtUtil;
+    private final AuthenticationManager authenticationManager;
 
     @Autowired
-    public void setMyUserDetailsService(MyUserDetailsService myUserDetailsService) {
+    public AuthenticationController(MyUserDetailsService myUserDetailsService, JwtUtil jwtUtil,
+            AuthenticationManager authenticationManager) {
         this.myUserDetailsService = myUserDetailsService;
-    }
-
-    @Autowired
-    public void setJwtUtil(JwtUtil jwtUtil) {
         this.jwtUtil = jwtUtil;
-    }
-
-    @Autowired
-    public void setAuthenticationManager(AuthenticationManager authenticationManager) {
         this.authenticationManager = authenticationManager;
     }
 

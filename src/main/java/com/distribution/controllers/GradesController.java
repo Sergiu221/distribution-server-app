@@ -13,10 +13,10 @@ import java.util.List;
 @RestController
 public class GradesController {
 
-    private GradesService gradesService;
+    private final GradesService gradesService;
 
     @Autowired
-    public void setGradesService(GradesService gradesService) {
+    public GradesController(GradesService gradesService) {
         this.gradesService = gradesService;
     }
 

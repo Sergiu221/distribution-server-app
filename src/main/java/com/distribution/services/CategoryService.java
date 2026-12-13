@@ -19,22 +19,16 @@ public class CategoryService {
 
   private static final Logger LOGGER = LoggerFactory.getLogger(CategoryService.class);
 
-  private CategoryRepository categoryRepository;
-  private CandidateRepository candidateRepository;
-  private CategoriesTransformer categoriesTransformer;
+  private final CategoryRepository categoryRepository;
+  private final CandidateRepository candidateRepository;
+  private final CategoriesTransformer categoriesTransformer;
 
   @Autowired
-  public void setCategoryRepository(CategoryRepository categoryRepository) {
+  public CategoryService(CategoryRepository categoryRepository,
+      CandidateRepository candidateRepository,
+      CategoriesTransformer categoriesTransformer) {
     this.categoryRepository = categoryRepository;
-  }
-
-  @Autowired
-  public void setCandidateRepository(CandidateRepository candidateRepository) {
     this.candidateRepository = candidateRepository;
-  }
-
-  @Autowired
-  public void setCategoriesTransformer(CategoriesTransformer categoriesTransformer) {
     this.categoriesTransformer = categoriesTransformer;
   }
 

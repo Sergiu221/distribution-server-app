@@ -14,10 +14,10 @@ import java.util.List;
 @RestController
 public class CandidateOptionsController {
 
-    private CandidateOptionService candidateOptionService;
+    private final CandidateOptionService candidateOptionService;
 
     @Autowired
-    public void setCandidateOptionService(CandidateOptionService candidateOptionService) {
+    public CandidateOptionsController(CandidateOptionService candidateOptionService) {
         this.candidateOptionService = candidateOptionService;
     }
 

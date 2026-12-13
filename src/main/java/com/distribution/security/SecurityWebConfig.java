@@ -23,16 +23,12 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @Configuration
 class SecurityWebConfig {
     private final PasswordEncoder passwordEncoder = new BCryptPasswordEncoder(10);
-    private MyUserDetailsService myUserDetailService;
-    private JWTAuthorizationFilter jwtAuthorizationFilter;
+    private final MyUserDetailsService myUserDetailService;
+    private final JWTAuthorizationFilter jwtAuthorizationFilter;
 
     @Autowired
-    public void setMyUserDetailService(MyUserDetailsService myUserDetailService) {
+    public SecurityWebConfig(MyUserDetailsService myUserDetailService, JWTAuthorizationFilter jwtAuthorizationFilter) {
         this.myUserDetailService = myUserDetailService;
-    }
-
-    @Autowired
-    public void setJwtAuthorizationFilter(JWTAuthorizationFilter jwtAuthorizationFilter) {
         this.jwtAuthorizationFilter = jwtAuthorizationFilter;
     }
 
