@@ -13,10 +13,10 @@ import org.springframework.web.bind.annotation.RestController;
 public class DistributionController {
     private static final Logger LOGGER = LoggerFactory.getLogger(DistributionController.class);
 
-    private DistributionService distributionService;
+    private final DistributionService distributionService;
 
     @Autowired
-    public void setDistributionService(DistributionService distributionService) {
+    public DistributionController(DistributionService distributionService) {
         this.distributionService = distributionService;
     }
 

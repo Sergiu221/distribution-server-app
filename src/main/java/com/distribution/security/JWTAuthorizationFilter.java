@@ -20,16 +20,12 @@ public class JWTAuthorizationFilter extends OncePerRequestFilter {
     private final String HEADER = "Authorization";
     private final String PREFIX = "Bearer ";
 
-    private MyUserDetailsService userDetailsService;
-    private JwtUtil jwtUtil;
+    private final MyUserDetailsService userDetailsService;
+    private final JwtUtil jwtUtil;
 
     @Autowired
-    public void setUserDetailsService(MyUserDetailsService myUserDetailsService) {
-        this.userDetailsService = myUserDetailsService;
-    }
-
-    @Autowired
-    public void setJwtUtil(JwtUtil jwtUtil) {
+    public JWTAuthorizationFilter(MyUserDetailsService userDetailsService, JwtUtil jwtUtil) {
+        this.userDetailsService = userDetailsService;
         this.jwtUtil = jwtUtil;
     }
 

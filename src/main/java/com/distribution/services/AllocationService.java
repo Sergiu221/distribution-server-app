@@ -28,28 +28,19 @@ public class AllocationService implements AllocationRule {
 
   private static final Logger LOGGER = LoggerFactory.getLogger(AllocationService.class);
 
-  private CandidateRepository candidateRepository;
-  private CandidateOptionRepository candidateOptionRepository;
-  private AdmissionResultRepository admissionResultRepository;
-  private GradeRepository gradeRepository;
+  private final CandidateRepository candidateRepository;
+  private final CandidateOptionRepository candidateOptionRepository;
+  private final AdmissionResultRepository admissionResultRepository;
+  private final GradeRepository gradeRepository;
 
   @Autowired
-  public void setCandidateRepository(CandidateRepository candidateRepository) {
+  public AllocationService(CandidateRepository candidateRepository,
+      CandidateOptionRepository candidateOptionRepository,
+      AdmissionResultRepository admissionResultRepository,
+      GradeRepository gradeRepository) {
     this.candidateRepository = candidateRepository;
-  }
-
-  @Autowired
-  public void setCandidateOptionRepository(CandidateOptionRepository candidateOptionRepository) {
     this.candidateOptionRepository = candidateOptionRepository;
-  }
-
-  @Autowired
-  public void setAdmissionResultRepository(AdmissionResultRepository admissionResultRepository) {
     this.admissionResultRepository = admissionResultRepository;
-  }
-
-  @Autowired
-  public void setGradeRepository(GradeRepository gradeRepository) {
     this.gradeRepository = gradeRepository;
   }
 

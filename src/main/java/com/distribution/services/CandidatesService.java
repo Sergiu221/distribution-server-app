@@ -16,22 +16,18 @@ import java.util.List;
 @Service
 public class CandidatesService {
 
-  private CandidateRepository candidateRepository;
-  private CategoryRepository categoryRepository;
+  private final CandidateRepository candidateRepository;
+  private final CategoryRepository categoryRepository;
+  private final CandidatesTransformer transformer;
 
   @Autowired
-  public void setCandidateRepository(CandidateRepository candidateRepository) {
+  public CandidatesService(CandidateRepository candidateRepository,
+      CategoryRepository categoryRepository,
+      CandidatesTransformer transformer) {
     this.candidateRepository = candidateRepository;
-  }
-
-  @Autowired
-
-  public void setCategoryRepository(CategoryRepository categoryRepository) {
     this.categoryRepository = categoryRepository;
+    this.transformer = transformer;
   }
-
-  @Autowired
-  CandidatesTransformer transformer;
 
   public List<CandidateDto> getAllCandidates() {
     return transformer.toDTO(candidateRepository.findAll());

@@ -17,29 +17,20 @@ import java.util.List;
 @Service
 public class GradesService {
 
-  private AdmissionResultRepository admissionResultRepository;
-  private CandidateRepository candidateRepository;
-  private GradeRepository gradeRepository;
-  private GradesTransformer transformer;
+  private final AdmissionResultRepository admissionResultRepository;
+  private final CandidateRepository candidateRepository;
+  private final GradeRepository gradeRepository;
+  private final GradesTransformer transformer;
 
   @Autowired
-  public void setAdmissionResultRepository(AdmissionResultRepository admissionResultRepository) {
+  public GradesService(AdmissionResultRepository admissionResultRepository,
+      CandidateRepository candidateRepository,
+      GradeRepository gradeRepository,
+      GradesTransformer transformer) {
     this.admissionResultRepository = admissionResultRepository;
-  }
-
-  @Autowired
-  public void setGradeRepository(GradeRepository gradeRepository) {
-    this.gradeRepository = gradeRepository;
-  }
-
-  @Autowired
-  public void setTransformer(GradesTransformer transformer) {
-    this.transformer = transformer;
-  }
-
-  @Autowired
-  public void setCandidateRepository(CandidateRepository candidateRepository) {
     this.candidateRepository = candidateRepository;
+    this.gradeRepository = gradeRepository;
+    this.transformer = transformer;
   }
 
   public List<GradesDto> getAllGrades() {

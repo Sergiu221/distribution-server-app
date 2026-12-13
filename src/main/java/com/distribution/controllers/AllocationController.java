@@ -12,10 +12,10 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 public class AllocationController {
 
-    private AllocationService allocationService;
+    private final AllocationService allocationService;
 
     @Autowired
-    public void setAllocationService(AllocationService allocationService) {
+    public AllocationController(AllocationService allocationService) {
         this.allocationService = allocationService;
     }
 

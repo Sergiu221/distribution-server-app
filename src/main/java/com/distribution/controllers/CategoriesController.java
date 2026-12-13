@@ -13,10 +13,10 @@ import java.util.List;
 @RestController
 public class CategoriesController {
 
-    private CategoryService categoryService;
+    private final CategoryService categoryService;
 
     @Autowired
-    public void setCategoryService(CategoryService categoryService) {
+    public CategoriesController(CategoryService categoryService) {
         this.categoryService = categoryService;
     }
 

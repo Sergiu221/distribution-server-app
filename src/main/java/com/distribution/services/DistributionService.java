@@ -19,29 +19,19 @@ public class DistributionService {
 
   private static final Logger LOGGER = LoggerFactory.getLogger(DistributionService.class);
 
-  private CandidatesService candidatesService;
-  private CategoryService categoryService;
-  private HallsService hallsService;
-
-  private DistributionRepository distributionRepository;
-
-  @Autowired
-  public void setHallsService(HallsService hallsService) {
-    this.hallsService = hallsService;
-  }
+  private final CandidatesService candidatesService;
+  private final CategoryService categoryService;
+  private final HallsService hallsService;
+  private final DistributionRepository distributionRepository;
 
   @Autowired
-  public void setCategoryService(CategoryService categoryService) {
-    this.categoryService = categoryService;
-  }
-
-  @Autowired
-  public void setCandidatesService(CandidatesService candidatesService) {
+  public DistributionService(CandidatesService candidatesService,
+      CategoryService categoryService,
+      HallsService hallsService,
+      DistributionRepository distributionRepository) {
     this.candidatesService = candidatesService;
-  }
-
-  @Autowired
-  public void setDistributionRepository(DistributionRepository distributionRepository) {
+    this.categoryService = categoryService;
+    this.hallsService = hallsService;
     this.distributionRepository = distributionRepository;
   }
 

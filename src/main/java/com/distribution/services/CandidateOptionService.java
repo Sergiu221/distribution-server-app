@@ -15,17 +15,13 @@ import java.util.List;
 @Service
 public class CandidateOptionService {
 
-  private CandidateOptionRepository candidateOptionRepository;
-
-  private CandidateOptionTransformer candidateOptionTransformer;
+  private final CandidateOptionRepository candidateOptionRepository;
+  private final CandidateOptionTransformer candidateOptionTransformer;
 
   @Autowired
-  public void setCandidateOptionRepository(CandidateOptionRepository candidateOptionRepository) {
+  public CandidateOptionService(CandidateOptionRepository candidateOptionRepository,
+      CandidateOptionTransformer candidateOptionTransformer) {
     this.candidateOptionRepository = candidateOptionRepository;
-  }
-
-  @Autowired
-  public void setCandidateOptionTransformer(CandidateOptionTransformer candidateOptionTransformer) {
     this.candidateOptionTransformer = candidateOptionTransformer;
   }
 
