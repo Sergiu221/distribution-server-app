@@ -12,7 +12,7 @@ import java.util.List;
 @Setter
 @Entity
 @Table(name = "halls")
-public class Hall implements Comparable {
+public class Hall {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -26,8 +26,8 @@ public class Hall implements Comparable {
 
     @JsonManagedReference("hall")
     @OneToMany
-    @JoinTable(name = "distribution", joinColumns = {@JoinColumn(name = "id_hall")}, inverseJoinColumns = {
-            @JoinColumn(name = "cnp_candidate")})
+    @JoinTable(name = "distribution", joinColumns = { @JoinColumn(name = "id_hall") }, inverseJoinColumns = {
+            @JoinColumn(name = "cnp_candidate") })
     private List<Candidate> listCandidates;
 
     public Hall() {
@@ -49,7 +49,6 @@ public class Hall implements Comparable {
         this.listCandidates = new ArrayList<>();
     }
 
-    // Custom getter: returns remaining available seats
     public int getUtilizableSize() {
         return utilizableSize - getListCandidates().size();
     }
@@ -86,13 +85,6 @@ public class Hall implements Comparable {
         if (utilizableSize != other.utilizableSize)
             return false;
         return true;
-    }
-
-    @Override
-    public int compareTo(Object o) {
-        Hall hall = (Hall) o;
-        return (this.utilizableSize - listCandidates.size()) -
-                (hall.getUtilizableSize() - hall.getListCandidates().size());
     }
 
     @Override

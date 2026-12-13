@@ -16,7 +16,7 @@ import java.util.Objects;
 @NoArgsConstructor
 @Entity
 @Table(name = "categories")
-public class Category implements Comparable {
+public class Category {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -48,19 +48,11 @@ public class Category implements Comparable {
     }
 
     @Override
-    public int compareTo(Object o) {
-        Category category = (Category) o;
-        int sizeCompare = category.getCandidateEntities().size() - this.candidateEntities.size();
-        if (sizeCompare == 0) {
-            return this.id.compareTo(category.getId());
-        }
-        return sizeCompare;
-    }
-
-    @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof Category)) return false;
+        if (this == o)
+            return true;
+        if (!(o instanceof Category))
+            return false;
         Category that = (Category) o;
         return Objects.equals(id, that.id);
     }

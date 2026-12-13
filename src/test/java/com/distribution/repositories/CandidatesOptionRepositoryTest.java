@@ -4,24 +4,21 @@ import com.distribution.entities.Candidate;
 import com.distribution.entities.CandidateOption;
 import com.distribution.entities.CandidateOptionId;
 import com.distribution.utils.AdmissionOption;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
-import org.springframework.boot.test.autoconfigure.orm.jpa.TestEntityManager;
 import org.springframework.orm.jpa.JpaObjectRetrievalFailureException;
-import org.springframework.test.context.ActiveProfiles;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-@DataJpaTest
-@ActiveProfiles("test")
-public class CandidatesOptionRepositoryTest {
+public class CandidatesOptionRepositoryTest extends AbstractRepositoryTest {
 
-    @Autowired
-    private TestEntityManager entityManager;
+    @PersistenceContext
+    private EntityManager entityManager;
 
     @Autowired
     private CandidateRepository candidateRepository;
