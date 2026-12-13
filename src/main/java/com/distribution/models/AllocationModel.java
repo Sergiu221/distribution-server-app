@@ -1,5 +1,10 @@
 package com.distribution.models;
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
+@Getter
+@AllArgsConstructor
 public class AllocationModel {
     Integer roBuget;
     Integer roTaxa;
@@ -7,39 +12,6 @@ public class AllocationModel {
     Integer enTaxa;
     Integer mdRoBuget;
     Integer mdEnBuget;
-
-    public AllocationModel(Integer roBuget, Integer roTaxa, Integer enBuget, Integer enTaxa, Integer mdRoBuget, Integer mdEnBuget) {
-        this.roBuget = roBuget;
-        this.roTaxa = roTaxa;
-        this.enBuget = enBuget;
-        this.enTaxa = enTaxa;
-        this.mdRoBuget = mdRoBuget;
-        this.mdEnBuget = mdEnBuget;
-    }
-
-    public Integer getRoBuget() {
-        return roBuget;
-    }
-
-    public Integer getRoTaxa() {
-        return roTaxa;
-    }
-
-    public Integer getEnBuget() {
-        return enBuget;
-    }
-
-    public Integer getEnTaxa() {
-        return enTaxa;
-    }
-
-    public Integer getMdRoBuget() {
-        return mdRoBuget;
-    }
-
-    public Integer getMdEnBuget() {
-        return mdEnBuget;
-    }
 
     public void decrementRoBuget() {
         this.roBuget = this.roBuget - 1;

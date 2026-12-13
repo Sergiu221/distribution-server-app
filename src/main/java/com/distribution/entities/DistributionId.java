@@ -1,11 +1,15 @@
 package com.distribution.entities;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.io.Serializable;
-import java.util.Objects;
 
-
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 @Embeddable
 public class DistributionId implements Serializable {
 
@@ -16,43 +20,4 @@ public class DistributionId implements Serializable {
 
     @Column(name = "id_hall")
     private Integer hallId;
-
-    public DistributionId() {
-
-    }
-
-    public DistributionId(Long candidateCnp, Integer hallId) {
-        this.candidateCnp = candidateCnp;
-        this.hallId = hallId;
-    }
-
-    public Long getCandidateCnp() {
-        return candidateCnp;
-    }
-
-    public void setCandidateCnp(Long candidateId) {
-        this.candidateCnp = candidateId;
-    }
-
-    public Integer getHallId() {
-        return hallId;
-    }
-
-    public void setHallId(Integer hallId) {
-        this.hallId = hallId;
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof DistributionId)) return false;
-        DistributionId that = (DistributionId) o;
-        return getCandidateCnp().equals(that.getCandidateCnp()) &&
-                getHallId().equals(that.getHallId());
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(getCandidateCnp(), getHallId());
-    }
 }

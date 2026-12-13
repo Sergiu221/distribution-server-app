@@ -1,18 +1,15 @@
 package com.distribution.repositories;
 
 import com.distribution.entities.Supervisor;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.boot.test.autoconfigure.orm.jpa.TestEntityManager;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.junit4.SpringRunner;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-@RunWith(SpringRunner.class)
 @DataJpaTest
 @ActiveProfiles("test")
 public class SupervisorsRepositoryIntegrationTest {
@@ -23,10 +20,9 @@ public class SupervisorsRepositoryIntegrationTest {
     @Autowired
     private SupervisorRepository supervisorRepository;
 
-    @Before
+    @BeforeEach
     public void init() {
         Supervisor entity = new Supervisor();
-
         entity.setFirstName("Supervisor1");
         entity.setLastName("LastName1");
         entityManager.persist(entity);
@@ -42,7 +38,7 @@ public class SupervisorsRepositoryIntegrationTest {
     @Test
     public void testFindByNameOnHallsRepository() {
         Supervisor found = supervisorRepository.findByFirstName("Supervisor1").get();
-        assertEquals(found.getFirstName(), "Supervisor1");
+        assertEquals("Supervisor1", found.getFirstName());
     }
 
     @Test

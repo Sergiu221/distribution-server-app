@@ -2,18 +2,20 @@ package com.distribution.services;
 
 import com.distribution.entities.Hall;
 import com.distribution.repositories.HallRepository;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.MockitoAnnotations;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.ArrayList;
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.when;
 
+@ExtendWith(MockitoExtension.class)
 public class HallServiceTest {
 
     @InjectMocks
@@ -22,12 +24,10 @@ public class HallServiceTest {
     @Mock
     private HallRepository hallRepository;
 
-    @Before
+    @BeforeEach
     public void init() {
-        MockitoAnnotations.initMocks(this);
         when(hallRepository.findAll()).thenReturn(retrieveHalls());
     }
-
 
     @Test
     public void testSelectHalls() {
@@ -38,7 +38,7 @@ public class HallServiceTest {
             value = value + hall.getUtilizableSize();
         }
 
-        Assert.assertEquals(value, 120);
+        assertEquals(120, value);
     }
 
     @Test
@@ -51,9 +51,8 @@ public class HallServiceTest {
             value = value + hall.getUtilizableSize();
         }
 
-        Assert.assertEquals(value, 28);
+        assertEquals(28, value);
     }
-
 
     private List<Hall> retrieveHalls() {
         List<Hall> halls = new ArrayList<>();
@@ -71,5 +70,4 @@ public class HallServiceTest {
         halls.add(new Hall(4, "C204", 100, 6));
         return halls;
     }
-
 }

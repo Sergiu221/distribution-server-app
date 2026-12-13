@@ -2,9 +2,13 @@ package com.distribution.entities;
 
 import com.distribution.utils.ListAllocationType;
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.io.Serializable;
 
+@Getter
+@Setter
 @Entity
 @Table(name = "admission_results")
 public class AdmissionResult implements Serializable, Comparable {
@@ -25,46 +29,6 @@ public class AdmissionResult implements Serializable, Comparable {
 
     @Enumerated(EnumType.STRING)
     private ListAllocationType listName;
-
-    public Long getCnp() {
-        return cnp;
-    }
-
-    public void setCnp(Long cnp) {
-        this.cnp = cnp;
-    }
-
-    public Candidate getCandidate() {
-        return candidate;
-    }
-
-    public void setCandidate(Candidate candidate) {
-        this.candidate = candidate;
-    }
-
-    public Double getTestGrade() {
-        return testGrade;
-    }
-
-    public void setTestGrade(Double testGrade) {
-        this.testGrade = testGrade;
-    }
-
-    public Double getFinalGrade() {
-        return finalGrade;
-    }
-
-    public void setFinalGrade(Double finalGrade) {
-        this.finalGrade = finalGrade;
-    }
-
-    public ListAllocationType getListName() {
-        return listName;
-    }
-
-    public void setListName(ListAllocationType listName) {
-        this.listName = listName;
-    }
 
     @Override
     public int compareTo(Object o) {

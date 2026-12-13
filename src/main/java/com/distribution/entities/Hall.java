@@ -2,11 +2,14 @@ package com.distribution.entities;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
-
+import lombok.Getter;
+import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@Getter
+@Setter
 @Entity
 @Table(name = "halls")
 public class Hall implements Comparable {
@@ -27,7 +30,6 @@ public class Hall implements Comparable {
             @JoinColumn(name = "cnp_candidate")})
     private List<Candidate> listCandidates;
 
-
     public Hall() {
         this.listCandidates = new ArrayList<>();
     }
@@ -47,44 +49,9 @@ public class Hall implements Comparable {
         this.listCandidates = new ArrayList<>();
     }
 
-    public Integer getId() {
-        return id;
-    }
-
-    public void setId(Integer id) {
-        this.id = id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
+    // Custom getter: returns remaining available seats
     public int getUtilizableSize() {
         return utilizableSize - getListCandidates().size();
-    }
-
-    public void setUtilizableSize(int utilizableSize) {
-        this.utilizableSize = utilizableSize;
-    }
-
-    public int getSize() {
-        return size;
-    }
-
-    public void setSize(int size) {
-        this.size = size;
-    }
-
-    public List<Candidate> getListCandidates() {
-        return listCandidates;
-    }
-
-    public void setListCandidates(List<Candidate> listCandidates) {
-        this.listCandidates = listCandidates;
     }
 
     @Override
@@ -124,7 +91,6 @@ public class Hall implements Comparable {
     @Override
     public int compareTo(Object o) {
         Hall hall = (Hall) o;
-
         return (this.utilizableSize - listCandidates.size()) -
                 (hall.getUtilizableSize() - hall.getListCandidates().size());
     }

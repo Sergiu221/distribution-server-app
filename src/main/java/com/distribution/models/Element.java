@@ -2,23 +2,20 @@ package com.distribution.models;
 
 import com.distribution.entities.Category;
 import com.distribution.entities.Hall;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.Objects;
 
+@Getter
+@AllArgsConstructor
 public class Element implements Comparable {
     private Category category;
-
     private Hall hall;
 
-    public Element(Category category, Hall hall) {
-        this.category = category;
-        this.hall = hall;
-    }
-
     public BigDecimal getCohesion() {
-
         if (hall.getUtilizableSize() == 0 || category.getCandidateEntities().size() == 0) {
             return BigDecimal.ZERO;
         }
@@ -31,7 +28,6 @@ public class Element implements Comparable {
         BigDecimal availableSpaces = new BigDecimal(hall.getUtilizableSize());
 
         if (hall.getUtilizableSize() > category.getCandidateEntities().size()) {
-
             return candidates.divide(availableSpaces, 2, RoundingMode.FLOOR);
         } else {
             return (candidates.divide(availableSpaces, 2, RoundingMode.FLOOR).multiply(new BigDecimal(-1)));
@@ -75,7 +71,6 @@ public class Element implements Comparable {
             return resultNameHall;
         }
 
-
         return 0;
     }
 
@@ -84,18 +79,9 @@ public class Element implements Comparable {
         return "Cohesion=" + getCohesion() + " category_id=" + category.getId() + " with hall_id" + hall.getId();
     }
 
-    public Category getCategory() {
-        return category;
-    }
-
-    public Hall getHall() {
-        return hall;
-    }
-
     @Override
     public boolean equals(Object o) {
         Element object = (Element) o;
-
         return (this.getCategory().getId() == object.getCategory().getId()
                 && this.getHall().getId() == object.getHall().getId());
     }

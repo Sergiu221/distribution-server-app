@@ -1,28 +1,17 @@
 package com.distribution.entities;
 
-
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 @Entity
 @Table(name = "distribution")
 public class Distribution {
 
     @EmbeddedId
     private DistributionId distributionId;
-
-    public Distribution() {
-
-    }
-
-    public Distribution(DistributionId distributionId) {
-        this.distributionId = distributionId;
-    }
-
-    public DistributionId getDistributionId() {
-        return distributionId;
-    }
-
-    public void setDistributionId(DistributionId distributionId) {
-        this.distributionId = distributionId;
-    }
 }
