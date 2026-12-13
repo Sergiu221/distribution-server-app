@@ -10,7 +10,6 @@ import org.springframework.web.bind.annotation.RestController;
 @CrossOrigin
 @RestController
 public class HomeController {
-
     @Autowired
     private HomeService homeService;
 

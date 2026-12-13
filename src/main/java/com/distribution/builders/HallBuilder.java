@@ -5,7 +5,6 @@ import com.distribution.entities.Hall;
 import java.util.List;
 
 public class HallBuilder {
-
     public static Hall build(List<String> fields) {
         Hall hall = new Hall();
         hall.setName(String.valueOf(fields.get(0)));

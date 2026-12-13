@@ -11,7 +11,6 @@ import org.springframework.web.bind.annotation.*;
 @CrossOrigin
 @RestController
 public class AllocationController {
-
     private final AllocationService allocationService;
 
     @Autowired
@@ -21,7 +20,6 @@ public class AllocationController {
 
     @GetMapping("admission/{cnp}")
     public AdmissionResultDto getCandidateResult(@PathVariable(name = "cnp") Long cnp) {
-
         return allocationService.getCandidateResult(cnp);
     }
 
@@ -33,11 +31,10 @@ public class AllocationController {
         } catch (FrameworkException e) {
             return ResponseEntity.notFound().header(e.getMessage()).build();
         }
-
     }
 
-    @GetMapping(path="allocation/details")
-    public AllocationModel allocationDetails(){
+    @GetMapping(path = "allocation/details")
+    public AllocationModel allocationDetails() {
         return allocationService.getAllocationDetails();
     }
 

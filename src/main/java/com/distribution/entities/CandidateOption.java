@@ -10,13 +10,10 @@ import lombok.NoArgsConstructor;
 @Entity
 @Table(name = "candidate_options")
 public class CandidateOption {
-
     @EmbeddedId
     private CandidateOptionId candidateOptionId;
-
     @Column
     private Integer priority;
-
     @JsonManagedReference("option")
     @ManyToOne(optional = false)
     @MapsId("cnp")

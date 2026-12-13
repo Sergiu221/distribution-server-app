@@ -19,14 +19,11 @@ public class Element implements Comparable {
         if (hall.getUtilizableSize() == 0 || category.getCandidateEntities().size() == 0) {
             return BigDecimal.ZERO;
         }
-
         if (hall.getUtilizableSize() == category.getCandidateEntities().size()) {
             return BigDecimal.ONE;
         }
-
         BigDecimal candidates = new BigDecimal(category.getCandidateEntities().size());
         BigDecimal availableSpaces = new BigDecimal(hall.getUtilizableSize());
-
         if (hall.getUtilizableSize() > category.getCandidateEntities().size()) {
             return candidates.divide(availableSpaces, 2, RoundingMode.FLOOR);
         } else {
@@ -50,27 +47,23 @@ public class Element implements Comparable {
         int resultCohesion = this.getCohesion().compareTo(object.getCohesion());
         if (resultCohesion != 0)
             return resultCohesion;
-        int resultCandidatesComparison = this.category.getCandidateEntities().size() - object.getCategory().getCandidateEntities().size();
-
+        int resultCandidatesComparison = this.category.getCandidateEntities().size()
+                - object.getCategory().getCandidateEntities().size();
         if (resultCandidatesComparison != 0) {
             return resultCandidatesComparison;
         }
-
         int resultHallSpots = this.hall.getUtilizableSize() - object.getHall().getUtilizableSize();
         if (resultHallSpots != 0) {
             return resultHallSpots;
         }
-
         int resultNameCategory = this.category.getName().compareTo(object.getCategory().getName());
         if (resultNameCategory != 0) {
             return resultNameCategory;
         }
-
         int resultNameHall = this.hall.getName().compareTo(object.getHall().getName());
         if (resultNameHall != 0) {
             return resultNameHall;
         }
-
         return 0;
     }
 

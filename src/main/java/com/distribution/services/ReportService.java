@@ -34,52 +34,37 @@ import java.util.*;
 
 @Service
 public class ReportService {
-
     private static final Logger LOGGER = LoggerFactory.getLogger(ReportService.class);
     public static final String CANDIDATES_TITLE = "Candidati";
     public static final String HALLS_TITLE = "Sali";
     public static final String CANDIDATES_PDF = "candidati.pdf";
     public static final String HALLS_PDF = "sali.pdf";
-
     @Autowired
     private CandidateRepository candidateRepository;
-
     @Autowired
     private AdmissionResultRepository admissionResultRepository;
-
     @Value("classpath:distribustion/general_list_distributed.jrxml")
     private Resource generalListDistributedTemplate;
-
     @Value("classpath:distribustion/candidates_without_exam.jrxml")
     private Resource candidatesWithoutExam;
-
     @Value("classpath:distribustion/candidates_from_hall.jrxml")
     private Resource candidatesFromHall;
-
     @Value("classpath:results/general_list_results.jrxml")
     private Resource generalListResults;
-
     @Value("classpath:results/list_L1.jrxml")
     private Resource listL1;
-
     @Value("classpath:results/list_L2.jrxml")
     private Resource listL2;
-
     @Value("classpath:results/list_L3.jrxml")
     private Resource listL3;
-
     @Value("classpath:results/list_L4.jrxml")
     private Resource listL4;
-
     @Value("classpath:results/list_L5.jrxml")
     private Resource listL5;
-
     @Value("classpath:results/list_L6.jrxml")
     private Resource listL6;
-
     @Value("classpath:results/list_L7.jrxml")
     private Resource listL7;
-
     @Value("classpath:results/list_L8.jrxml")
     private Resource listL8;
 
@@ -146,8 +131,7 @@ public class ReportService {
         }
     }
 
-    private File buildReportUsingTemplate(Resource template, String filename,
-            JRBeanCollectionDataSource dataSource) {
+    private File buildReportUsingTemplate(Resource template, String filename, JRBeanCollectionDataSource dataSource) {
         try {
             InputStream inputStream = template.getInputStream();
             JasperReport jasperReport = JasperCompileManager.compileReport(inputStream);
@@ -166,8 +150,8 @@ public class ReportService {
         }
     }
 
-    private File buildReport(List<ColumnReport> columnsReport, JRBeanCollectionDataSource dataSource,
-            String title, String pdfName) throws JRException, IOException, ClassNotFoundException {
+    private File buildReport(List<ColumnReport> columnsReport, JRBeanCollectionDataSource dataSource, String title,
+            String pdfName) throws JRException, IOException, ClassNotFoundException {
         DynamicReport dr = createJasperDesign(columnsReport, title);
         Map<String, Object> parameters = new HashMap<>();
         parameters.put("createdBy", "Volocaru Sergiu Adrian");

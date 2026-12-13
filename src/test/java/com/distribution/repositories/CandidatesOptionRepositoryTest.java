@@ -16,13 +16,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class CandidatesOptionRepositoryTest extends AbstractRepositoryTest {
-
     @PersistenceContext
     private EntityManager entityManager;
-
     @Autowired
     private CandidateRepository candidateRepository;
-
     @Autowired
     private CandidateOptionRepository candidateOptionRepository;
 
@@ -34,14 +31,12 @@ public class CandidatesOptionRepositoryTest extends AbstractRepositoryTest {
         entity.setLastName("Volocaru");
         entity.setHighSchool("Liceul Teoretic Emil Racovita");
         entityManager.persist(entity);
-
         Candidate entity2 = new Candidate();
         entity2.setCnp(1940122374502L);
         entity2.setFirstName("Sergiu-Constatin");
         entity2.setLastName("Volocaru");
         entity2.setHighSchool("Liceul Teoretic Emil Racovita");
         entityManager.persist(entity2);
-
         entityManager.flush();
     }
 

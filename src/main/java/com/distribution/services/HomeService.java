@@ -9,21 +9,14 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class HomeService {
-
     @Autowired
     private CandidateRepository candidateRepository;
-
     @Autowired
     private SupervisorRepository supervisorRepository;
-
     @Autowired
     private HallRepository hallRepository;
 
     public HomeDto getHomeView() {
-        return new HomeDto(
-                candidateRepository.count(),
-                supervisorRepository.count(),
-                hallRepository.count()
-        );
+        return new HomeDto(candidateRepository.count(), supervisorRepository.count(), hallRepository.count());
     }
 }

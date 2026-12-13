@@ -10,10 +10,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class SupervisorsRepositoryIntegrationTest extends AbstractRepositoryTest {
-
     @PersistenceContext
     private EntityManager entityManager;
-
     @Autowired
     private SupervisorRepository supervisorRepository;
 
@@ -23,12 +21,10 @@ public class SupervisorsRepositoryIntegrationTest extends AbstractRepositoryTest
         entity.setFirstName("Supervisor1");
         entity.setLastName("LastName1");
         entityManager.persist(entity);
-
         Supervisor entity2 = new Supervisor();
         entity2.setFirstName("Supervisor2");
         entity2.setLastName("LastName2");
         entityManager.persist(entity2);
-
         entityManager.flush();
     }
 

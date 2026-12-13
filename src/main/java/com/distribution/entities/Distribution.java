@@ -11,7 +11,6 @@ import lombok.NoArgsConstructor;
 @Entity
 @Table(name = "distribution")
 public class Distribution {
-
     @EmbeddedId
     private DistributionId distributionId;
 }

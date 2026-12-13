@@ -17,45 +17,34 @@ import java.util.List;
 @Entity
 @Table(name = "candidates")
 public class Candidate implements Serializable {
-
     @Id
     @Column
     private Long cnp;
-
     @Column
     private String firstName;
-
     @Column
     private String lastName;
-
     @JsonBackReference("category")
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "category_id")
     private Category category;
-
     @Column
     private String highSchool;
-
     @Column
     private Double bacGrade;
-
     @Column
     private Double bacBestGrade;
-
     @JsonBackReference("grades")
     @OneToOne(mappedBy = "candidate")
     private Grades grades;
-
     @JsonBackReference("hall")
     @OneToOne
     @JoinTable(name = "distribution", joinColumns = {@JoinColumn(name = "cnp_candidate")}, inverseJoinColumns = {
             @JoinColumn(name = "id_hall")})
     private Hall hall;
-
     @Column
     @Enumerated(EnumType.STRING)
     private StatusExam statusExam;
-
     @JsonBackReference("option")
     @OneToMany(mappedBy = "candidate", cascade = CascadeType.ALL)
     private List<CandidateOption> candidateOptions = new ArrayList<>();
@@ -117,12 +106,7 @@ public class Candidate implements Serializable {
 
     @Override
     public String toString() {
-        return "Candidate{" +
-                "cnp=" + cnp +
-                ", firstName='" + firstName + '\'' +
-                ", lastName='" + lastName + '\'' +
-                ", category=" + category +
-                ", highSchool='" + highSchool + '\'' +
-                '}';
+        return "Candidate{" + "cnp=" + cnp + ", firstName='" + firstName + '\'' + ", lastName='" + lastName + '\''
+                + ", category=" + category + ", highSchool='" + highSchool + '\'' + '}';
     }
 }

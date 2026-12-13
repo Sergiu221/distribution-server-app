@@ -27,47 +27,44 @@ import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 public class DistributionServiceTests {
-
     @Mock
     private CandidateRepository candidateRepository;
-
     @Mock
     private CategoryRepository categoryRepository;
-
     @Mock
     private HallRepository hallRepository;
-
     @Mock
     private DistributionRepository distributionRepository;
-
     @Mock
     private CandidatesTransformer candidatesTransformer;
-
     @Mock
     private CategoriesTransformer categoriesTransformer;
-
     @InjectMocks
     private HallsService hallsService;
-
     private DistributionService distributionService;
 
     @BeforeEach
     public void init() {
-        CandidatesService candidatesService = new CandidatesService(candidateRepository, categoryRepository, candidatesTransformer);
-        CategoryService categoryService = new CategoryService(categoryRepository, candidateRepository, categoriesTransformer);
-        distributionService = new DistributionService(candidatesService, categoryService, hallsService, distributionRepository);
+        CandidatesService candidatesService = new CandidatesService(candidateRepository, categoryRepository,
+                candidatesTransformer);
+        CategoryService categoryService = new CategoryService(categoryRepository, candidateRepository,
+                categoriesTransformer);
+        distributionService = new DistributionService(candidatesService, categoryService, hallsService,
+                distributionRepository);
     }
 
     @Test
     public void testIsSufficientSeatsForExam() {
-        when(candidateRepository.findAllByCategory_AdmissionTypeNot(AdmissionType.OLIMPIC)).thenReturn(retrieveCandidates());
+        when(candidateRepository.findAllByCategory_AdmissionTypeNot(AdmissionType.OLIMPIC))
+                .thenReturn(retrieveCandidates());
         when(hallRepository.findAll()).thenReturn(retrieveHalls());
         Assertions.assertTrue(distributionService.isSufficientSeatsForExam());
     }
 
     @Test
     public void testFillSet() {
-        when(candidateRepository.findAllByCategory_AdmissionTypeNot(AdmissionType.OLIMPIC)).thenReturn(retrieveCandidates());
+        when(candidateRepository.findAllByCategory_AdmissionTypeNot(AdmissionType.OLIMPIC))
+                .thenReturn(retrieveCandidates());
         when(hallRepository.findAll()).thenReturn(retrieveHalls());
         when(categoryRepository.findAllByAdmissionType(AdmissionType.ADMITERE)).thenReturn(retrieveCategories());
         when(candidateRepository.findAllByCategory_Id(1)).thenReturn(retrieveCandidates().subList(1, 2));

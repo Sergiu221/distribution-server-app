@@ -13,11 +13,9 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 @Transactional
 @Testcontainers
 abstract class AbstractRepositoryTest {
-
     @Container
     @ServiceConnection
     static final PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:17");
-
     @MockitoBean
     DbInit dbInit;
 }

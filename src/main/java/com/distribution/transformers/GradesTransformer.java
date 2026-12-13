@@ -10,25 +10,18 @@ import java.util.stream.Collectors;
 
 @Component
 public class GradesTransformer {
-
     @Autowired
     private CandidatesTransformer candidatesTransformer;
 
     public List<GradesDto> toDTO(List<Grades> entities) {
-        return entities.stream()
-                .map(this::toDTO)
-                .collect(Collectors.toList());
+        return entities.stream().map(this::toDTO).collect(Collectors.toList());
     }
 
     public GradesDto toDTO(Grades entity) {
-        return new GradesDto(
-                entity.getCnp(),
+        return new GradesDto(entity.getCnp(),
                 entity.getCandidate() != null ? candidatesTransformer.toDTO(entity.getCandidate()) : null,
-                entity.getFirstGrade(),
-                entity.getNameProfessorOne(),
-                entity.getSecondGrade(),
-                entity.getNameProfessorTwo()
-        );
+                entity.getFirstGrade(), entity.getNameProfessorOne(), entity.getSecondGrade(),
+                entity.getNameProfessorTwo());
     }
 
     public Grades toEntity(GradesDto gradesDto) {

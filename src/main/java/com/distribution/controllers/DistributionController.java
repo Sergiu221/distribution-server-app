@@ -12,7 +12,6 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class DistributionController {
     private static final Logger LOGGER = LoggerFactory.getLogger(DistributionController.class);
-
     private final DistributionService distributionService;
 
     @Autowired

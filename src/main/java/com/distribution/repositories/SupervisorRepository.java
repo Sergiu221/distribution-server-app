@@ -9,7 +9,6 @@ import java.util.Optional;
 
 @Repository
 public interface SupervisorRepository extends JpaRepository<Supervisor, Integer> {
-
     Optional<Supervisor> findByFirstName(String firstName);
 
     void deleteByFirstName(String firstName);

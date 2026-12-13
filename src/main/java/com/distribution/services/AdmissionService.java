@@ -11,14 +11,11 @@ import java.util.List;
 
 @Service
 public class AdmissionService {
-
     @Autowired
     private AdmissionRepository admissionRepository;
 
     public List<AdmissionDto> getAll() {
-        return admissionRepository.findAll().stream()
-                .map(this::toDto)
-                .toList();
+        return admissionRepository.findAll().stream().map(this::toDto).toList();
     }
 
     public AdmissionDto getById(Integer id) {
@@ -42,8 +39,7 @@ public class AdmissionService {
     }
 
     public void delete(Integer id) {
-        admissionRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Admission", "id", id));
+        admissionRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Admission", "id", id));
         admissionRepository.deleteById(id);
     }
 

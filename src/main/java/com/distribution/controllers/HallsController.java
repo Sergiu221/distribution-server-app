@@ -20,33 +20,32 @@ import com.distribution.dtos.HallDto;
 @CrossOrigin
 @RestController
 public class HallsController {
+    @Autowired
+    private HallsService hallsService;
 
-  @Autowired
-  private HallsService hallsService;
+    @GetMapping("/halls")
+    public List<HallDto> getAllHalls() {
+        return hallsService.getAllHalls();
+    }
 
-  @GetMapping("/halls")
-  public List<HallDto> getAllHalls() {
-    return hallsService.getAllHalls();
-  }
+    @PostMapping("/halls")
+    public void createHall(@Validated @RequestBody HallDto hallDTO) {
+        hallsService.createHall(hallDTO);
+    }
 
-  @PostMapping("/halls")
-  public void createHall(@Validated @RequestBody HallDto hallDTO) {
-    hallsService.createHall(hallDTO);
-  }
+    @GetMapping("/halls/{id}")
+    public HallDto getHallById(@PathVariable(value = "id") Integer id) {
+        return hallsService.getHallById(id);
+    }
 
-  @GetMapping("/halls/{id}")
-  public HallDto getHallById(@PathVariable(value = "id") Integer id) {
-    return hallsService.getHallById(id);
-  }
+    @PutMapping("/halls/{id}")
+    public HallDto updateHall(@PathVariable(value = "id") Integer id, @Validated @RequestBody HallDto hallDTO) {
+        return hallsService.updateHall(id, hallDTO);
+    }
 
-  @PutMapping("/halls/{id}")
-  public HallDto updateHall(@PathVariable(value = "id") Integer id, @Validated @RequestBody HallDto hallDTO) {
-    return hallsService.updateHall(id, hallDTO);
-  }
-
-  @DeleteMapping("/halls/{id}")
-  public ResponseEntity<?> deleteHall(@PathVariable(value = "id") Integer id) {
-    hallsService.deleteHall(id);
-    return ResponseEntity.ok().build();
-  }
+    @DeleteMapping("/halls/{id}")
+    public ResponseEntity<?> deleteHall(@PathVariable(value = "id") Integer id) {
+        hallsService.deleteHall(id);
+        return ResponseEntity.ok().build();
+    }
 }

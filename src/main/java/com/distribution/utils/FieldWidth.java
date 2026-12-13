@@ -8,19 +8,19 @@ public class FieldWidth {
 
     public static int getPredefinedWidth(String fieldName) {
         switch (fieldName) {
-            case "cnp":
+            case "cnp" :
                 return 120;
-            case "firstName":
+            case "firstName" :
                 return 100;
-            case "lastName":
+            case "lastName" :
                 return 100;
-            case "highSchool":
+            case "highSchool" :
                 return 80;
-            case "bacGrade":
+            case "bacGrade" :
                 return 50;
-            case "bacBestGrade":
+            case "bacBestGrade" :
                 return 50;
-            default:
+            default :
                 LOGGER.info("For filed:" + fieldName + "there is no width defined. Default will be 100");
                 return 100;
         }

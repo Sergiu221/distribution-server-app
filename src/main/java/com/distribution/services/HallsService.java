@@ -17,10 +17,8 @@ import java.util.Map;
 
 @Service
 public class HallsService {
-
     @Autowired
     private HallRepository hallRepository;
-
     @Autowired
     private HallsTransformer hallsTransformer;
 
@@ -33,24 +31,20 @@ public class HallsService {
     }
 
     public HallDto getHallById(Integer id) {
-        return hallsTransformer.toDTO(hallRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Hall", "id", id)));
+        return hallsTransformer
+                .toDTO(hallRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Hall", "id", id)));
     }
 
     public HallDto updateHall(Integer id, HallDto hallDTO) {
-
         if (id != hallDTO.id()) {
             throw new ResourceNotConsistentData("Hall", "id", id, hallDTO.id());
         }
-
-        hallRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Hall", "id", id));
+        hallRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Hall", "id", id));
         return hallsTransformer.toDTO(hallRepository.save(hallsTransformer.toEntity(hallDTO)));
     }
 
     public void deleteHall(Integer id) {
-        Hall entity = hallRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Hall", "id", id));
+        Hall entity = hallRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Hall", "id", id));
         hallRepository.delete(entity);
     }
 
@@ -64,29 +58,24 @@ public class HallsService {
         List<Hall> halls = hallRepository.findAll();
         List<Hall> result = new ArrayList<>();
         Map<Integer, List<Hall>> myMap = new HashMap<>();
-
         findSubset(halls, 0, 0, numberCandidates, result, myMap, bestValue);
-
         return myMap.get(bestValue.intValue());
     }
 
     private void findSubset(List<Hall> halls, int sum, int startIndex, Integer numberCandidates, List<Hall> solution,
             Map<Integer, List<Hall>> myMap, MutableInt bestValue) {
-
         if (numberCandidates == sum) {
             bestValue.setValue(sum);
             myMap.put(bestValue.intValue(), new ArrayList<Hall>(solution));
             solution.remove(solution.get(solution.size() - 1));
             return;
         }
-
         if (sum > numberCandidates && sum < bestValue.intValue()) {
             bestValue.setValue(sum);
             myMap.put(bestValue.intValue(), new ArrayList<Hall>(solution));
             solution.remove(solution.get(solution.size() - 1));
             return;
         } else {
-
             for (int i = startIndex; i < halls.size(); i++) {
                 solution.add(halls.get(i));
                 findSubset(halls, sum + halls.get(i).getUtilizableSize(), i + 1, numberCandidates, solution, myMap,

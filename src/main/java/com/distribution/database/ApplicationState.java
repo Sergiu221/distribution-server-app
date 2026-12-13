@@ -1,28 +1,21 @@
 package com.distribution.database;
 
-
 import jakarta.persistence.*;
 
 @Entity
 public class ApplicationState {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column
     private Integer id;
-
     @Column
     private String isImportedResources;
-
     @Column
     private String isDistributed;
-
     @Column
     private String isDistributedFinalized;
-
     @Column
     private String isExamFinish;
-
 
     public ApplicationState() {
     }

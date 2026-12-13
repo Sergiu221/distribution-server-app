@@ -4,7 +4,6 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 
 public class GradeUtils {
-
     public static double calculateAverageWriteTest(Double firstGrade, Double secondGrade) {
         Double testGrade = (firstGrade + secondGrade) / 2;
         BigDecimal result = new BigDecimal(testGrade);
