@@ -174,8 +174,7 @@ public class AllocationService implements AllocationRule {
         null,
         admissionResult.getTestGrade(),
         admissionResult.getFinalGrade(),
-        admissionResult.getListName()
-    );
+        admissionResult.getListName());
   }
 
   public AllocationModel getAllocationDetails() {
