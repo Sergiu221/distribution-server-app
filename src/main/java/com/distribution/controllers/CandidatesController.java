@@ -12,7 +12,6 @@ import java.util.List;
 @CrossOrigin
 @RestController
 public class CandidatesController {
-
     private final CandidatesService candidatesService;
 
     @Autowired
@@ -38,7 +37,7 @@ public class CandidatesController {
 
     @PutMapping("/candidates/{cnp}")
     public CandidateDto updateCandidate(@PathVariable(value = "cnp") Long cnp,
-                                        @Validated @RequestBody CandidateDto candidateDTO) {
+            @Validated @RequestBody CandidateDto candidateDTO) {
         return candidatesService.updateCandidate(cnp, candidateDTO);
     }
 

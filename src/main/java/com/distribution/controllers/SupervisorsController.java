@@ -20,7 +20,6 @@ import com.distribution.dtos.SupervisorDto;
 @CrossOrigin
 @RestController
 public class SupervisorsController {
-
     @Autowired
     private SupervisorService supervisorService;
 
@@ -40,7 +39,8 @@ public class SupervisorsController {
     }
 
     @PutMapping("/supervisors/{id}")
-    public SupervisorDto updateSupervisor(@PathVariable(value = "id") Integer id, @Validated @RequestBody SupervisorDto supervisorDTO) {
+    public SupervisorDto updateSupervisor(@PathVariable(value = "id") Integer id,
+            @Validated @RequestBody SupervisorDto supervisorDTO) {
         return supervisorService.updateSupervisor(id, supervisorDTO);
     }
 

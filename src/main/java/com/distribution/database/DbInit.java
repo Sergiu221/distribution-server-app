@@ -7,7 +7,6 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class DbInit implements CommandLineRunner {
-
     @Autowired
     private ApplicationStateRepository applicationStateRepository;
 

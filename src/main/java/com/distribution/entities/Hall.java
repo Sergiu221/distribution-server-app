@@ -13,21 +13,16 @@ import java.util.List;
 @Entity
 @Table(name = "halls")
 public class Hall {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
-
     private String name;
-
     private int size;
-
     private int utilizableSize;
-
     @JsonManagedReference("hall")
     @OneToMany
-    @JoinTable(name = "distribution", joinColumns = { @JoinColumn(name = "id_hall") }, inverseJoinColumns = {
-            @JoinColumn(name = "cnp_candidate") })
+    @JoinTable(name = "distribution", joinColumns = {@JoinColumn(name = "id_hall")}, inverseJoinColumns = {
+            @JoinColumn(name = "cnp_candidate")})
     private List<Candidate> listCandidates;
 
     public Hall() {
@@ -89,11 +84,7 @@ public class Hall {
 
     @Override
     public String toString() {
-        return "Hall{" +
-                "id=" + id +
-                ", name='" + name + '\'' +
-                ", size=" + size +
-                ", utilizableSize=" + utilizableSize +
-                '}';
+        return "Hall{" + "id=" + id + ", name='" + name + '\'' + ", size=" + size + ", utilizableSize=" + utilizableSize
+                + '}';
     }
 }

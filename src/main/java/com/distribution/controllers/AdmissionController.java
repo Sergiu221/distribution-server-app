@@ -13,7 +13,6 @@ import java.util.List;
 @RestController
 @RequestMapping("/admissions")
 public class AdmissionController {
-
     @Autowired
     private AdmissionService admissionService;
 

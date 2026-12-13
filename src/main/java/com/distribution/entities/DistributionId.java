@@ -12,12 +12,9 @@ import java.io.Serializable;
 @AllArgsConstructor
 @Embeddable
 public class DistributionId implements Serializable {
-
     private static final long serialVersionUID = 1L;
-
     @Column(name = "cnp_candidate")
     private Long candidateCnp;
-
     @Column(name = "id_hall")
     private Integer hallId;
 }

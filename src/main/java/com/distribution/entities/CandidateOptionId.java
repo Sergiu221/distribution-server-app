@@ -14,10 +14,8 @@ import java.io.Serializable;
 @Embeddable
 public class CandidateOptionId implements Serializable {
     private static final long serialVersionUID = 1L;
-
     @Column
     private Long cnp;
-
     @Column
     @Enumerated(EnumType.STRING)
     private AdmissionOption admissionOption;

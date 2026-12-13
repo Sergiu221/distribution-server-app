@@ -16,72 +16,69 @@ import java.util.List;
 
 @Service
 public class GradesService {
+    private final AdmissionResultRepository admissionResultRepository;
+    private final CandidateRepository candidateRepository;
+    private final GradeRepository gradeRepository;
+    private final GradesTransformer transformer;
 
-  private final AdmissionResultRepository admissionResultRepository;
-  private final CandidateRepository candidateRepository;
-  private final GradeRepository gradeRepository;
-  private final GradesTransformer transformer;
+    @Autowired
+    public GradesService(AdmissionResultRepository admissionResultRepository, CandidateRepository candidateRepository,
+            GradeRepository gradeRepository, GradesTransformer transformer) {
+        this.admissionResultRepository = admissionResultRepository;
+        this.candidateRepository = candidateRepository;
+        this.gradeRepository = gradeRepository;
+        this.transformer = transformer;
+    }
 
-  @Autowired
-  public GradesService(AdmissionResultRepository admissionResultRepository,
-      CandidateRepository candidateRepository,
-      GradeRepository gradeRepository,
-      GradesTransformer transformer) {
-    this.admissionResultRepository = admissionResultRepository;
-    this.candidateRepository = candidateRepository;
-    this.gradeRepository = gradeRepository;
-    this.transformer = transformer;
-  }
+    public List<GradesDto> getAllGrades() {
+        return transformer.toDTO(gradeRepository.findAll());
+    }
 
-  public List<GradesDto> getAllGrades() {
-    return transformer.toDTO(gradeRepository.findAll());
-  }
+    public void add(GradesDto gradesDTO) {
+        Grades grades = gradeRepository.saveAndFlush(transformer.toEntity(gradesDTO));
+        triggerInsertIntoAdmissionResult(grades);
+    }
 
-  public void add(GradesDto gradesDTO) {
-    Grades grades = gradeRepository.saveAndFlush(transformer.toEntity(gradesDTO));
-    triggerInsertIntoAdmissionResult(grades);
-  }
+    private void triggerInsertIntoAdmissionResult(Grades grades) {
+        Candidate candidate = candidateRepository.findByCnp(grades.getCnp()).get();
+        AdmissionResult admissionResult = new AdmissionResult();
+        admissionResult.setCnp(candidate.getCnp());
+        admissionResult.setTestGrade(getAverageWriteTest(grades));
+        admissionResult.setFinalGrade(getAverageFinal(candidate));
+        admissionResultRepository.save(admissionResult);
+    }
 
-  private void triggerInsertIntoAdmissionResult(Grades grades) {
-    Candidate candidate = candidateRepository.findByCnp(grades.getCnp()).get();
-    AdmissionResult admissionResult = new AdmissionResult();
-    admissionResult.setCnp(candidate.getCnp());
-    admissionResult.setTestGrade(getAverageWriteTest(grades));
-    admissionResult.setFinalGrade(getAverageFinal(candidate));
-    admissionResultRepository.save(admissionResult);
-  }
+    public GradesDto updateGrades(Long cnp, GradesDto gradesDTO) {
+        Grades grades = gradeRepository.saveAndFlush(transformer.toEntity(gradesDTO));
+        triggerUpdateIntoAdmissionResult(grades);
+        return transformer.toDTO(grades);
+    }
 
-  public GradesDto updateGrades(Long cnp, GradesDto gradesDTO) {
-    Grades grades = gradeRepository.saveAndFlush(transformer.toEntity(gradesDTO));
-    triggerUpdateIntoAdmissionResult(grades);
-    return transformer.toDTO(grades);
-  }
+    private void triggerUpdateIntoAdmissionResult(Grades grades) {
+        Candidate candidate = candidateRepository.findByCnp(grades.getCnp()).get();
+        AdmissionResult admissionResult = admissionResultRepository.findById(grades.getCnp()).get();
+        admissionResult.setTestGrade(getAverageWriteTest(grades));
+        admissionResult.setFinalGrade(getAverageFinal(candidate));
+        admissionResultRepository.save(admissionResult);
+    }
 
-  private void triggerUpdateIntoAdmissionResult(Grades grades) {
-    Candidate candidate = candidateRepository.findByCnp(grades.getCnp()).get();
-    AdmissionResult admissionResult = admissionResultRepository.findById(grades.getCnp()).get();
-    admissionResult.setTestGrade(getAverageWriteTest(grades));
-    admissionResult.setFinalGrade(getAverageFinal(candidate));
-    admissionResultRepository.save(admissionResult);
-  }
+    public void deleteGrades(Long cnp) {
+        gradeRepository.deleteById(cnp);
+        triggerDeleteIntoAdmissionResult(cnp);
+    }
 
-  public void deleteGrades(Long cnp) {
-    gradeRepository.deleteById(cnp);
-    triggerDeleteIntoAdmissionResult(cnp);
-  }
+    private void triggerDeleteIntoAdmissionResult(Long cnp) {
+        admissionResultRepository.deleteById(cnp);
+    }
 
-  private void triggerDeleteIntoAdmissionResult(Long cnp) {
-    admissionResultRepository.deleteById(cnp);
-  }
+    private Double getAverageWriteTest(Grades grades) {
+        return GradeUtils.calculateAverageWriteTest(grades.getFirstGrade(), grades.getSecondGrade());
+    }
 
-  private Double getAverageWriteTest(Grades grades) {
-    return GradeUtils.calculateAverageWriteTest(grades.getFirstGrade(), grades.getSecondGrade());
-  }
-
-  private Double getAverageFinal(Candidate candidate) {
-    Double writeTest = getAverageWriteTest(candidate.getGrades());
-    Double bacGrade = candidate.getBacGrade();
-    Double bacBestGrade = candidate.getBacBestGrade();
-    return GradeUtils.calculateFinalResult(writeTest, bacGrade, bacBestGrade);
-  }
+    private Double getAverageFinal(Candidate candidate) {
+        Double writeTest = getAverageWriteTest(candidate.getGrades());
+        Double bacGrade = candidate.getBacGrade();
+        Double bacBestGrade = candidate.getBacBestGrade();
+        return GradeUtils.calculateFinalResult(writeTest, bacGrade, bacBestGrade);
+    }
 }

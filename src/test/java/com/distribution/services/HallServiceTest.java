@@ -17,10 +17,8 @@ import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 public class HallServiceTest {
-
     @InjectMocks
     private HallsService hallsService;
-
     @Mock
     private HallRepository hallRepository;
 
@@ -32,12 +30,10 @@ public class HallServiceTest {
     @Test
     public void testSelectHalls() {
         List<Hall> halls = hallsService.selectHalls(110);
-
         int value = 0;
         for (Hall hall : halls) {
             value = value + hall.getUtilizableSize();
         }
-
         assertEquals(120, value);
     }
 
@@ -45,12 +41,10 @@ public class HallServiceTest {
     public void testSelectHalls2() {
         when(hallRepository.findAll()).thenReturn(retrieveHalls2());
         List<Hall> halls = hallsService.selectHalls(27);
-
         int value = 0;
         for (Hall hall : halls) {
             value = value + hall.getUtilizableSize();
         }
-
         assertEquals(28, value);
     }
 

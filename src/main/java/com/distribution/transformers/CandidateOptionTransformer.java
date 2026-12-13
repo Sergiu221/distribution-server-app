@@ -9,21 +9,14 @@ import java.util.stream.Collectors;
 
 @Component
 public class CandidateOptionTransformer {
-
     public List<CandidateOptionDto> toDTO(List<CandidateOption> entities) {
-        return entities.stream()
-                .map(this::toDTO)
-                .collect(Collectors.toList());
+        return entities.stream().map(this::toDTO).collect(Collectors.toList());
     }
 
     public CandidateOptionDto toDTO(CandidateOption entity) {
         String id = entity.getCandidateOptionId().getCnp()
                 + entity.getCandidateOptionId().getAdmissionOption().toString();
-        return new CandidateOptionDto(
-                id,
-                entity.getCandidateOptionId().getCnp(),
-                entity.getCandidateOptionId().getAdmissionOption(),
-                entity.getPriority()
-        );
+        return new CandidateOptionDto(id, entity.getCandidateOptionId().getCnp(),
+                entity.getCandidateOptionId().getAdmissionOption(), entity.getPriority());
     }
 }

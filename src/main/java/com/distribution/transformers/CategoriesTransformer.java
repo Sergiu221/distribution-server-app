@@ -11,27 +11,19 @@ import java.util.stream.Collectors;
 
 @Component
 public class CategoriesTransformer {
-
     @Autowired
     private CandidatesTransformer candidatesTransformer;
 
     public List<CategoryDto> toDTO(List<Category> entities) {
-        return entities.stream()
-                .map(this::toDTO)
-                .collect(Collectors.toList());
+        return entities.stream().map(this::toDTO).collect(Collectors.toList());
     }
 
     public CategoryDto toDTO(Category entity) {
-        return new CategoryDto(
-                entity.getId(),
-                entity.getName(),
-                entity.getDiscipline(),
-                entity.getLanguage(),
+        return new CategoryDto(entity.getId(), entity.getName(), entity.getDiscipline(), entity.getLanguage(),
                 entity.getAdmissionType(),
                 entity.getCandidateEntities() != null
                         ? candidatesTransformer.toDTO(entity.getCandidateEntities())
-                        : Collections.emptyList()
-        );
+                        : Collections.emptyList());
     }
 
     public Category toEntity(CategoryDto categoryDto) {

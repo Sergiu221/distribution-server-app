@@ -14,46 +14,36 @@ import com.distribution.repositories.SupervisorRepository;
 
 @Service
 public class SupervisorService {
+    @Autowired
+    private SupervisorRepository supervisorRepository;
+    @Autowired
+    private ModelMapper modelMapper;
 
-  @Autowired
-  private SupervisorRepository supervisorRepository;
-
-  @Autowired
-  private ModelMapper modelMapper;
-
-  public List<SupervisorDto> getAllSupervisors() {
-    return supervisorRepository.findAll().stream()
-        .map(s -> modelMapper.map(s, SupervisorDto.class))
-        .toList();
-  }
-
-  public void createSupervisor(SupervisorDto supervisorDTO) {
-    supervisorRepository.save(modelMapper.map(supervisorDTO, Supervisor.class));
-  }
-
-  public SupervisorDto getSupervisorById(Integer id) {
-    return modelMapper.map(
-        supervisorRepository.findById(id)
-            .orElseThrow(() -> new ResourceNotFoundException("Supervisor", "id", id)),
-        SupervisorDto.class);
-  }
-
-  public SupervisorDto updateSupervisor(Integer id, SupervisorDto supervisorDTO) {
-    if (id != supervisorDTO.id()) {
-      throw new ResourceNotConsistentData("Supervisor", "id", id, supervisorDTO.id());
+    public List<SupervisorDto> getAllSupervisors() {
+        return supervisorRepository.findAll().stream().map(s -> modelMapper.map(s, SupervisorDto.class)).toList();
     }
-    supervisorRepository.findById(id)
-        .orElseThrow(() -> new ResourceNotFoundException("Supervisor", "id", id));
 
-    return modelMapper.map(
-        supervisorRepository.save(modelMapper.map(supervisorDTO, Supervisor.class)),
-        SupervisorDto.class);
-  }
+    public void createSupervisor(SupervisorDto supervisorDTO) {
+        supervisorRepository.save(modelMapper.map(supervisorDTO, Supervisor.class));
+    }
 
-  public void deleteSupervisor(Integer id) {
-    Supervisor entity = supervisorRepository.findById(id)
-        .orElseThrow(() -> new ResourceNotFoundException("Supervisor", "id", id));
+    public SupervisorDto getSupervisorById(Integer id) {
+        return modelMapper.map(supervisorRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Supervisor", "id", id)), SupervisorDto.class);
+    }
 
-    supervisorRepository.delete(entity);
-  }
+    public SupervisorDto updateSupervisor(Integer id, SupervisorDto supervisorDTO) {
+        if (id != supervisorDTO.id()) {
+            throw new ResourceNotConsistentData("Supervisor", "id", id, supervisorDTO.id());
+        }
+        supervisorRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Supervisor", "id", id));
+        return modelMapper.map(supervisorRepository.save(modelMapper.map(supervisorDTO, Supervisor.class)),
+                SupervisorDto.class);
+    }
+
+    public void deleteSupervisor(Integer id) {
+        Supervisor entity = supervisorRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Supervisor", "id", id));
+        supervisorRepository.delete(entity);
+    }
 }

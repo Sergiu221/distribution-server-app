@@ -10,7 +10,6 @@ import java.util.Optional;
 
 @Repository
 public interface CandidateRepository extends JpaRepository<Candidate, Long> {
-
     List<Candidate> findAllByCategory_Id(Integer categoryId);
 
     Optional<Candidate> findByCnp(Long cnp);

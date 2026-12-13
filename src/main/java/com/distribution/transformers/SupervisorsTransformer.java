@@ -9,15 +9,12 @@ import java.util.stream.Collectors;
 
 @Component
 public class SupervisorsTransformer {
-
     public SupervisorDto toDTO(Supervisor entity) {
         return new SupervisorDto(entity.getId(), entity.getFirstName(), entity.getLastName());
     }
 
     public List<SupervisorDto> toDTO(List<Supervisor> entities) {
-        return entities.stream()
-                .map(this::toDTO)
-                .collect(Collectors.toList());
+        return entities.stream().map(this::toDTO).collect(Collectors.toList());
     }
 
     public Supervisor toEntity(SupervisorDto supervisorDto) {

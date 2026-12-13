@@ -18,9 +18,7 @@ import java.io.FileInputStream;
 @RestController
 public class UploadFilesController {
     private static final Logger LOGGER = LoggerFactory.getLogger(UploadFilesController.class);
-
     private FilesService filesService;
-
     @Value("classpath:data-base/resources.ods")
     private File resourcesDadaBase;
 
@@ -29,10 +27,9 @@ public class UploadFilesController {
         this.filesService = filesService;
     }
 
-    //@RequestParam("file") MultipartFile multipartFile
+    // @RequestParam("file") MultipartFile multipartFile
     @PostMapping(path = "files/load_database")
-    public ResponseEntity upLoadFileSetupDataBase() throws Exception {
-
+    public ResponseEntity<?> upLoadFileSetupDataBase() throws Exception {
         try {
             LOGGER.info("File [{}] is loaded.\n", resourcesDadaBase.getName());
             filesService.readAndInsertMainResources(new FileInputStream(resourcesDadaBase));
@@ -40,17 +37,13 @@ public class UploadFilesController {
             LOGGER.error(e.getMessage());
             LOGGER.error("File [{}] fail to load.", resourcesDadaBase.getName());
             throw e;
-
         }
-        return ResponseEntity
-                .status(HttpStatus.OK)
-                .body("File was successfully loaded");
+        return ResponseEntity.status(HttpStatus.OK).body("File was successfully loaded");
     }
 
-    //@RequestParam("file") MultipartFile multipartFile
+    // @RequestParam("file") MultipartFile multipartFile
     @PostMapping(path = "files/load_grades")
     public ResponseEntity<String> uploadGradesIntoDataBase() throws Exception {
-
         try {
             LOGGER.info("File [{}] with grads is loaded.\n", resourcesDadaBase.getName());
             filesService.readAndInsertGradesIntoDataBase(new FileInputStream(resourcesDadaBase));
@@ -58,11 +51,7 @@ public class UploadFilesController {
             LOGGER.error(e.getMessage());
             LOGGER.error("File [{}] with grades fail to load.", resourcesDadaBase.getName());
             throw e;
-
         }
-        return ResponseEntity
-                .status(HttpStatus.OK)
-                .body("File was successfully loaded");
-
+        return ResponseEntity.status(HttpStatus.OK).body("File was successfully loaded");
     }
 }

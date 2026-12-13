@@ -10,7 +10,6 @@ import org.junit.jupiter.api.Test;
 import java.math.BigDecimal;
 
 public class ElementTest {
-
     private Hall hall;
     private Category category;
     private Category category2;
@@ -18,19 +17,16 @@ public class ElementTest {
     @BeforeEach
     public void init() {
         hall = new Hall("Sala1", 12, 7);
-
         Candidate entity = new Candidate();
         entity.setCnp(1940122374500L);
         entity.setFirstName("Sergiu-Adrian");
         entity.setLastName("Volocaru");
         entity.setHighSchool("Liceul Teoretic Emil Racovita");
-
         Candidate entity2 = new Candidate();
         entity2.setCnp(1940122374502L);
         entity2.setFirstName("Sergiu-Constatin");
         entity2.setLastName("Volocaru");
         entity2.setHighSchool("Liceul Teoretic Emil Racovita");
-
         category = new Category();
         category2 = new Category();
         category.getCandidateEntities().add(entity);

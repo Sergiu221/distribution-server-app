@@ -12,7 +12,6 @@ import java.util.List;
 @CrossOrigin
 @RestController
 public class GradesController {
-
     private final GradesService gradesService;
 
     @Autowired
@@ -32,8 +31,7 @@ public class GradesController {
     }
 
     @PutMapping("/grades/{cnp}")
-    public GradesDto updateGrade(@PathVariable(value = "cnp") Long cnp,
-            @Validated @RequestBody GradesDto gradesDTO) {
+    public GradesDto updateGrade(@PathVariable(value = "cnp") Long cnp, @Validated @RequestBody GradesDto gradesDTO) {
         return gradesService.updateGrades(cnp, gradesDTO);
     }
 

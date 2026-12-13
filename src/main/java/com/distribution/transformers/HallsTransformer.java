@@ -12,7 +12,6 @@ import java.util.stream.Collectors;
 
 @Component
 public class HallsTransformer {
-
     @Autowired
     private CandidatesTransformer candidatesTransformer;
 
@@ -20,14 +19,11 @@ public class HallsTransformer {
         List<CandidateDto> candidates = entity.getListCandidates() != null
                 ? candidatesTransformer.toDTO(entity.getListCandidates())
                 : Collections.emptyList();
-        return new HallDto(entity.getId(), entity.getName(), entity.getSize(),
-                entity.getUtilizableSize(), candidates);
+        return new HallDto(entity.getId(), entity.getName(), entity.getSize(), entity.getUtilizableSize(), candidates);
     }
 
     public List<HallDto> toDTO(List<Hall> entities) {
-        return entities.stream()
-                .map(this::toDTO)
-                .collect(Collectors.toList());
+        return entities.stream().map(this::toDTO).collect(Collectors.toList());
     }
 
     public Hall toEntity(HallDto hallDto) {

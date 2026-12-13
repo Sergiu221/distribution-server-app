@@ -17,24 +17,18 @@ import java.util.Objects;
 @Entity
 @Table(name = "categories")
 public class Category {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column
     private Integer id;
-
     @Column
     private String name;
-
     @Column
     private String discipline;
-
     @Column
     private String language;
-
     @Enumerated(EnumType.STRING)
     private AdmissionType admissionType;
-
     @JsonManagedReference("category")
     @OneToMany(mappedBy = "category")
     private List<Candidate> candidateEntities = new ArrayList<>();

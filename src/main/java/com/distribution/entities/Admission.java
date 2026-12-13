@@ -9,14 +9,11 @@ import java.time.LocalDate;
 @Entity
 @Table(name = "admissions")
 public class Admission {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
-
     @Column(nullable = false)
     private String name;
-
     @Column(nullable = false)
     private LocalDate date;
 }

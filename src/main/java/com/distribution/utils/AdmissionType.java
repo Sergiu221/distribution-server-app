@@ -1,8 +1,8 @@
 package com.distribution.utils;
 
 public enum AdmissionType {
-
     ADMITERE("Admitere"), PREADMITERE("PreAdmitere"), OLIMPIC("Olimpic");
+
     private String type;
 
     AdmissionType(String type) {
@@ -17,15 +17,12 @@ public enum AdmissionType {
         if ("Admitere".equals(value)) {
             return ADMITERE;
         }
-
         if ("PreAdmitere".equals(value)) {
             return PREADMITERE;
         }
-
         if ("Olimpic".equals(value)) {
             return OLIMPIC;
         }
-
         return null;
     }
 }
