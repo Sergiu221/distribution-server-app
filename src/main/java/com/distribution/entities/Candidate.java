@@ -3,12 +3,17 @@ package com.distribution.entities;
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.distribution.utils.StatusExam;
 import jakarta.persistence.*;
-
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
+@Getter
+@Setter
+@NoArgsConstructor
 @Entity
 @Table(name = "candidates")
 public class Candidate implements Serializable {
@@ -55,9 +60,6 @@ public class Candidate implements Serializable {
     @OneToMany(mappedBy = "candidate", cascade = CascadeType.ALL)
     private List<CandidateOption> candidateOptions = new ArrayList<>();
 
-    public Candidate() {
-    }
-
     public Candidate(Long cnp) {
         this.cnp = cnp;
     }
@@ -68,95 +70,6 @@ public class Candidate implements Serializable {
         this.lastName = lastName;
         this.category = category;
         this.highSchool = highSchool;
-    }
-
-
-    public Hall getHall() {
-        return hall;
-    }
-
-    public void setHall(Hall hall) {
-        this.hall = hall;
-    }
-
-    public Long getCnp() {
-        return cnp;
-    }
-
-    public void setCnp(Long cnp) {
-        this.cnp = cnp;
-    }
-
-    public String getFirstName() {
-        return firstName;
-    }
-
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
-
-    public String getLastName() {
-        return lastName;
-    }
-
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
-    }
-
-    public String getHighSchool() {
-        return highSchool;
-    }
-
-    public void setHighSchool(String highSchool) {
-        this.highSchool = highSchool;
-    }
-
-    public Category getCategory() {
-        return category;
-    }
-
-    public void setCategory(Category category) {
-        this.category = category;
-    }
-
-    public Double getBacGrade() {
-        return bacGrade;
-    }
-
-    public void setBacGrade(Double bacGrade) {
-        this.bacGrade = bacGrade;
-    }
-
-    public Double getBacBestGrade() {
-        return bacBestGrade;
-    }
-
-    public void setBacBestGrade(Double bacBestGrade) {
-        this.bacBestGrade = bacBestGrade;
-    }
-
-    public Grades getGrades() {
-        return grades;
-    }
-
-    public void setGrades(Grades grades) {
-        this.grades = grades;
-    }
-
-    public StatusExam getStatusExam() {
-        return statusExam;
-    }
-
-    public void setStatusExam(StatusExam statusExam) {
-        this.statusExam = statusExam;
-    }
-
-    public List<CandidateOption> getCandidateOptions() {
-        return candidateOptions;
-    }
-
-    public void setCandidateOptions(List<CandidateOption> candidateOptions) {
-        this.candidateOptions = candidateOptions;
     }
 
     @Override

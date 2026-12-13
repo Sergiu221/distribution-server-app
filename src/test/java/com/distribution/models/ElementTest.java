@@ -3,23 +3,22 @@ package com.distribution.models;
 import com.distribution.entities.Candidate;
 import com.distribution.entities.Category;
 import com.distribution.entities.Hall;
-import org.junit.Assert;
-import org.junit.Before;
-
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
 
 public class ElementTest {
 
     private Hall hall;
-
     private Category category;
     private Category category2;
 
-    @Before
+    @BeforeEach
     public void init() {
         hall = new Hall("Sala1", 12, 7);
+
         Candidate entity = new Candidate();
         entity.setCnp(1940122374500L);
         entity.setFirstName("Sergiu-Adrian");
@@ -31,6 +30,7 @@ public class ElementTest {
         entity2.setFirstName("Sergiu-Constatin");
         entity2.setLastName("Volocaru");
         entity2.setHighSchool("Liceul Teoretic Emil Racovita");
+
         category = new Category();
         category2 = new Category();
         category.getCandidateEntities().add(entity);
@@ -44,23 +44,21 @@ public class ElementTest {
     @Test
     public void testCohesion() {
         Element element = new Element(category, hall);
-        Assert.assertEquals(new BigDecimal("0.57"), element.getCohesion());
-        Assert.assertEquals(4, element.restOfCandidates());
+        Assertions.assertEquals(new BigDecimal("0.57"), element.getCohesion());
+        Assertions.assertEquals(4, element.restOfCandidates());
     }
 
     @Test
     public void testCompareTo() {
-
         Element element = new Element(category, hall);
         Element element1 = new Element(category2, hall);
-        Assert.assertEquals(1, element.compareTo(element1));
+        Assertions.assertEquals(1, element.compareTo(element1));
     }
 
     @Test
     public void testCohesionMax() {
         hall = new Hall("Sala1", 8, 4);
         Element element = new Element(category, hall);
-        Assert.assertEquals(BigDecimal.ONE, element.getCohesion());
+        Assertions.assertEquals(BigDecimal.ONE, element.getCohesion());
     }
-
 }

@@ -3,12 +3,17 @@ package com.distribution.entities;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.distribution.utils.AdmissionType;
 import jakarta.persistence.*;
-
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+@Getter
+@Setter
+@NoArgsConstructor
 @Entity
 @Table(name = "categories")
 public class Category implements Comparable {
@@ -34,10 +39,6 @@ public class Category implements Comparable {
     @OneToMany(mappedBy = "category")
     private List<Candidate> candidateEntities = new ArrayList<>();
 
-    public Category() {
-
-    }
-
     public Category(Integer id, String name, String discipline, String language, AdmissionType admissionType) {
         this.id = id;
         this.name = name;
@@ -46,58 +47,8 @@ public class Category implements Comparable {
         this.admissionType = admissionType;
     }
 
-    public Integer getId() {
-        return id;
-    }
-
-    public void setId(Integer id) {
-        this.id = id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getDiscipline() {
-        return discipline;
-    }
-
-    public void setDiscipline(String discipline) {
-        this.discipline = discipline;
-    }
-
-    public String getLanguage() {
-        return language;
-    }
-
-    public void setLanguage(String language) {
-        this.language = language;
-    }
-
-    public AdmissionType getAdmissionType() {
-        return admissionType;
-    }
-
-    public void setAdmissionType(AdmissionType admissionType) {
-        this.admissionType = admissionType;
-    }
-
-    public List<Candidate> getCandidateEntities() {
-        return candidateEntities;
-    }
-
-    public void setCandidateEntities(List<Candidate> candidateEntities) {
-        this.candidateEntities = candidateEntities;
-    }
-
-
     @Override
     public int compareTo(Object o) {
-
         Category category = (Category) o;
         int sizeCompare = category.getCandidateEntities().size() - this.candidateEntities.size();
         if (sizeCompare == 0) {

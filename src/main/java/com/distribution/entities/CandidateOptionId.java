@@ -2,11 +2,15 @@ package com.distribution.entities;
 
 import com.distribution.utils.AdmissionOption;
 import jakarta.persistence.*;
-
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.io.Serializable;
-import java.util.Objects;
 
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 @Embeddable
 public class CandidateOptionId implements Serializable {
     private static final long serialVersionUID = 1L;
@@ -17,43 +21,4 @@ public class CandidateOptionId implements Serializable {
     @Column
     @Enumerated(EnumType.STRING)
     private AdmissionOption admissionOption;
-
-    public CandidateOptionId() {
-
-    }
-
-    public CandidateOptionId(Long cnp, AdmissionOption admissionOption) {
-        this.cnp = cnp;
-        this.admissionOption = admissionOption;
-    }
-
-    public Long getCnp() {
-        return cnp;
-    }
-
-    public void setCnp(Long cnp) {
-        this.cnp = cnp;
-    }
-
-    public AdmissionOption getAdmissionOption() {
-        return admissionOption;
-    }
-
-    public void setAdmissionOption(AdmissionOption admissionOption) {
-        this.admissionOption = admissionOption;
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof CandidateOptionId)) return false;
-        CandidateOptionId that = (CandidateOptionId) o;
-        return getCnp().equals(that.getCnp()) &&
-                getAdmissionOption() == that.getAdmissionOption();
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(getCnp(), getAdmissionOption());
-    }
 }
