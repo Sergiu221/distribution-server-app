@@ -108,12 +108,7 @@
             <artifactId>DynamicJasper</artifactId>
             <version>7.0.0</version>
         </dependency>
-        <dependency>
-            <groupId>org.odftoolkit</groupId>
-            <artifactId>simple-odf</artifactId>
-            <version>0.9.0</version>
-        </dependency>
-        <dependency>
+<dependency>
             <groupId>org.flywaydb</groupId>
             <artifactId>flyway-core</artifactId>
         </dependency>
