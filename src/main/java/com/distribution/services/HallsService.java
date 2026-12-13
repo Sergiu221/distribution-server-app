@@ -6,7 +6,7 @@ import com.distribution.exceptions.ResourceNotConsistentData;
 import com.distribution.exceptions.ResourceNotFoundException;
 import com.distribution.repositories.HallRepository;
 import com.distribution.transformers.HallsTransformer;
-import org.apache.commons.lang.mutable.MutableInt;
+import org.apache.commons.lang3.mutable.MutableInt;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
