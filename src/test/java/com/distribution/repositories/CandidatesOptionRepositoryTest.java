@@ -10,7 +10,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.orm.jpa.JpaObjectRetrievalFailureException;
+import org.springframework.orm.ObjectRetrievalFailureException;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -61,7 +61,7 @@ public class CandidatesOptionRepositoryTest extends AbstractRepositoryTest {
 
     @Test
     public void testAddOptionForNonExistentCandidate() {
-        assertThrows(JpaObjectRetrievalFailureException.class, () -> {
+        assertThrows(ObjectRetrievalFailureException.class, () -> {
             CandidateOption candidateOption = new CandidateOption();
             CandidateOptionId candidateOptionId = new CandidateOptionId(1940122374501L, AdmissionOption.RO_BUGET);
             candidateOption.setCandidateOptionId(candidateOptionId);
