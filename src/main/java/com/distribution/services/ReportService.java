@@ -17,6 +17,8 @@ import com.distribution.repositories.CandidateRepository;
 import com.distribution.utils.AdmissionType;
 import com.distribution.utils.FieldWidth;
 import com.distribution.utils.ListAllocationType;
+import com.distribution.utils.RecordDataSources;
+import com.distribution.exceptions.ReportGenerationException;
 import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.slf4j.Logger;
@@ -113,21 +115,19 @@ public class ReportService {
 
     public File generateReportCandidates(ReportCandidatesDto reportCandidatesDto) {
         try {
-            JRBeanCollectionDataSource dataSource = new JRBeanCollectionDataSource(reportCandidatesDto.sourceList());
+            JRDataSource dataSource = RecordDataSources.from(reportCandidatesDto.sourceList());
             return buildReport(reportCandidatesDto.columnsReport(), dataSource, CANDIDATES_TITLE, CANDIDATES_PDF);
-        } catch (Exception e) {
-            LOGGER.error("Report fail!", e);
-            return null;
+        } catch (JRException | IOException | ClassNotFoundException e) {
+            throw new ReportGenerationException("Cannot generate the candidates report", e);
         }
     }
 
     public File generateReportHalls(ReportHallsDto reportHallsDto) {
         try {
-            JRBeanCollectionDataSource dataSource = new JRBeanCollectionDataSource(reportHallsDto.sourceList());
+            JRDataSource dataSource = RecordDataSources.from(reportHallsDto.sourceList());
             return buildReport(reportHallsDto.columnsReport(), dataSource, HALLS_TITLE, HALLS_PDF);
-        } catch (Exception e) {
-            LOGGER.error("Report fail!", e);
-            return null;
+        } catch (JRException | IOException | ClassNotFoundException e) {
+            throw new ReportGenerationException("Cannot generate the halls report", e);
         }
     }
 
@@ -150,16 +150,17 @@ public class ReportService {
         }
     }
 
-    private File buildReport(List<ColumnReport> columnsReport, JRBeanCollectionDataSource dataSource, String title,
-            String pdfName) throws JRException, IOException, ClassNotFoundException {
+    private File buildReport(List<ColumnReport> columnsReport, JRDataSource dataSource, String title, String pdfName)
+            throws JRException, IOException, ClassNotFoundException {
         DynamicReport dr = createJasperDesign(columnsReport, title);
         Map<String, Object> parameters = new HashMap<>();
         parameters.put("createdBy", "Volocaru Sergiu Adrian");
         JasperPrint jasperPrint = DynamicJasperHelper.generateJasperPrint(dr, new ClassicLayoutManager(), dataSource);
+        byte[] pdf = JasperExportManager.exportReportToPdf(jasperPrint);
+        try (FileOutputStream out = new FileOutputStream(pdfName)) {
+            out.write(pdf);
+        }
         LOGGER.info("Report successfully generated");
-        FileOutputStream out = new FileOutputStream(pdfName);
-        out.write(JasperExportManager.exportReportToPdf(jasperPrint));
-        out.close();
         return new File(pdfName);
     }
 

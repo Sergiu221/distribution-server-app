@@ -114,6 +114,13 @@
             <version>7.0.0</version>
         </dependency>
         <dependency>
+            <!-- JasperReports 7 moved PDF export out of the core jar. Keep the version equal to the
+                 net.sf.jasperreports:jasperreports version that DynamicJasper brings in. -->
+            <groupId>net.sf.jasperreports</groupId>
+            <artifactId>jasperreports-pdf</artifactId>
+            <version>7.0.8</version>
+        </dependency>
+        <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-flyway</artifactId>
         </dependency>
