@@ -1,6 +1,7 @@
 package com.distribution;
 
 import org.modelmapper.ModelMapper;
+import org.modelmapper.record.RecordModule;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
@@ -13,6 +14,8 @@ public class Application {
 
     @Bean
     public ModelMapper modelMapper() {
-        return new ModelMapper();
+        // DTOs are records: RecordModule reads their components and
+        // builds them through their canonical constructor.
+        return new ModelMapper().registerModule(new RecordModule());
     }
 }
